@@ -2,11 +2,11 @@ title: Local Model Weight File Written
 id: 4f6c1a2e-8b3d-4c5e-9a71-2d0e6b9f1a06
 status: experimental
 description: |
-  Detects GGUF and GGML model files written to disk, the formats used by most
-  local runtimes. Model files are large (often several GB) and their presence
+  Detects GGUF, GGML, safetensors and ONNX model files written to disk. GGUF and
+  GGML are used by most local runtimes; safetensors and ONNX are common in ML tooling. Model files are large (often several GB) and their presence
   indicates local model use even when the runtime is renamed or portable.
 author: Dan Sorensen (Nexus Security Advisors)
-date: 2026-11-13
+date: 2026-12-17
 tags:
   - detection.threat-hunting
 logsource:
@@ -17,7 +17,9 @@ detection:
     TargetFilename|endswith:
       - '.gguf'
       - '.ggml'
+      - '.safetensors'
+      - '.onnx'
   condition: selection
 falsepositives:
-  - Approved ML workstations.
+  - Approved ML workstations and pipelines writing safetensors or ONNX artifacts.
 level: low

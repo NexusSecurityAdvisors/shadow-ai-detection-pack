@@ -4,9 +4,10 @@ status: experimental
 description: |
   Detects processes other than web browsers connecting to AI provider APIs.
   Finds scripts, desktop apps, IDE plugins and agents that hold API keys and
-  send data directly, bypassing browser-based controls.
+  send data directly, bypassing browser-based controls. Domains are generated from
+  domains/ai-services.csv.
 author: Dan Sorensen (Nexus Security Advisors)
-date: 2026-11-13
+date: 2026-12-17
 tags:
   - attack.exfiltration
   - attack.t1567
@@ -14,20 +15,33 @@ logsource:
   category: network_connection
   product: windows
 detection:
-  selection:
+  selection_initiated:
     Initiated: 'true'
-    DestinationHostname|endswith:
-      - 'api.openai.com'
-      - 'api.anthropic.com'
-      - 'generativelanguage.googleapis.com'
-      - 'api.deepseek.com'
-      - 'api.mistral.ai'
-      - 'api.x.ai'
-      - 'api.groq.com'
-      - 'api.together.xyz'
-      - 'openrouter.ai'
-      - 'api.fireworks.ai'
-      - 'api.cohere.com'
+  # BEGIN GENERATED: domains
+  # Generated from domains/ai-services.csv. Edit the CSV, then run scripts/build_domain_rules.py.
+  selection_host:
+    - DestinationHostname:
+        - 'api.openai.com'
+        - 'api.anthropic.com'
+        - 'generativelanguage.googleapis.com'
+        - 'openai.azure.com'
+        - 'api.deepseek.com'
+        - 'api.perplexity.ai'
+        - 'api.mistral.ai'
+        - 'api.x.ai'
+        - 'api.groq.com'
+        - 'api.together.xyz'
+        - 'openrouter.ai'
+        - 'api.fireworks.ai'
+        - 'api.cohere.com'
+        - 'api.githubcopilot.com'
+        - 'copilot-proxy.githubusercontent.com'
+        - 'api2.cursor.sh'
+        - 'server.codeium.com'
+    - DestinationHostname|endswith:
+        - '.openai.azure.com'
+        - '.openrouter.ai'
+  # END GENERATED: domains
   filter_browsers:
     Image|endswith:
       - '\chrome.exe'
@@ -35,7 +49,8 @@ detection:
       - '\firefox.exe'
       - '\brave.exe'
       - '\opera.exe'
-  condition: selection and not filter_browsers
+  condition: selection_initiated and selection_host and not filter_browsers
 falsepositives:
   - Approved applications and IDE assistants. Allow-list by Image and signer.
+  - Electron AI desktop apps (for example Claude Desktop or ChatGPT desktop) are not browsers and will match. Add a signer allow-list before promotion.
 level: medium

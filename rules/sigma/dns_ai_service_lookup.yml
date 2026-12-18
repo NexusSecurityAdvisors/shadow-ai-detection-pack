@@ -2,13 +2,14 @@ title: DNS Lookup of Generative AI Service
 id: 4f6c1a2e-8b3d-4c5e-9a71-2d0e6b9f1a01
 status: experimental
 description: |
-  Detects DNS queries for common generative AI chat, API, coding-assistant and
+  Detects DNS queries for generative AI chat, API, coding-assistant, model-hub and
   note-taker services. Intended for baselining shadow AI use, not for alerting
   on its own. Pair with the triage rubric and filter out sanctioned services.
+  Domains are generated from domains/ai-services.csv.
 references:
   - https://genai.owasp.org/llm-top-10/
 author: Dan Sorensen (Nexus Security Advisors)
-date: 2026-11-13
+date: 2026-12-17
 tags:
   - attack.exfiltration
   - detection.threat-hunting
@@ -16,45 +17,71 @@ logsource:
   category: dns_query
   product: windows
 detection:
-  selection_chat:
-    QueryName|endswith:
-      - 'chatgpt.com'
-      - 'chat.openai.com'
-      - 'claude.ai'
-      - 'gemini.google.com'
-      - 'aistudio.google.com'
-      - 'notebooklm.google.com'
-      - 'copilot.microsoft.com'
-      - 'chat.deepseek.com'
-      - 'perplexity.ai'
-      - 'chat.mistral.ai'
-      - 'poe.com'
-      - 'grok.com'
-      - 'meta.ai'
-      - 'character.ai'
-      - 'chat.qwen.ai'
-  selection_api:
-    QueryName|endswith:
-      - 'api.openai.com'
-      - 'api.anthropic.com'
-      - 'generativelanguage.googleapis.com'
-      - 'api.deepseek.com'
-      - 'api.mistral.ai'
-      - 'api.x.ai'
-      - 'api.groq.com'
-      - 'api.together.xyz'
-      - 'openrouter.ai'
-      - 'api.fireworks.ai'
-      - 'api.cohere.com'
-  selection_notetaker:
-    QueryName|endswith:
-      - 'otter.ai'
-      - 'fireflies.ai'
-      - 'fathom.video'
-      - 'read.ai'
-      - 'tldv.io'
-  condition: 1 of selection_*
+  # BEGIN GENERATED: domains
+  # Generated from domains/ai-services.csv. Edit the CSV, then run scripts/build_domain_rules.py.
+  selection_dns:
+    - QueryName:
+        - 'chatgpt.com'
+        - 'chat.openai.com'
+        - 'api.openai.com'
+        - 'claude.ai'
+        - 'api.anthropic.com'
+        - 'gemini.google.com'
+        - 'aistudio.google.com'
+        - 'notebooklm.google.com'
+        - 'generativelanguage.googleapis.com'
+        - 'copilot.microsoft.com'
+        - 'openai.azure.com'
+        - 'chat.deepseek.com'
+        - 'api.deepseek.com'
+        - 'perplexity.ai'
+        - 'api.perplexity.ai'
+        - 'chat.mistral.ai'
+        - 'api.mistral.ai'
+        - 'poe.com'
+        - 'grok.com'
+        - 'api.x.ai'
+        - 'meta.ai'
+        - 'character.ai'
+        - 'chat.qwen.ai'
+        - 'api.groq.com'
+        - 'api.together.xyz'
+        - 'openrouter.ai'
+        - 'api.fireworks.ai'
+        - 'api.cohere.com'
+        - 'huggingface.co'
+        - 'hf.co'
+        - 'api.githubcopilot.com'
+        - 'copilot-proxy.githubusercontent.com'
+        - 'api2.cursor.sh'
+        - 'server.codeium.com'
+        - 'otter.ai'
+        - 'fireflies.ai'
+        - 'fathom.video'
+        - 'read.ai'
+        - 'tldv.io'
+    - QueryName|endswith:
+        - '.chatgpt.com'
+        - '.claude.ai'
+        - '.openai.azure.com'
+        - '.perplexity.ai'
+        - '.poe.com'
+        - '.grok.com'
+        - '.meta.ai'
+        - '.character.ai'
+        - '.openrouter.ai'
+        - '.huggingface.co'
+        - '.hf.co'
+        - '.otter.ai'
+        - '.fireflies.ai'
+        - '.fathom.video'
+        - '.read.ai'
+        - '.tldv.io'
+  # END GENERATED: domains
+  condition: selection_dns
 falsepositives:
-  - Sanctioned AI services. Remove them from the selections or add an allow-list filter.
+  - Sanctioned AI services. Remove them from the CSV or add an allow-list filter.
   - Browser prefetch and link previews in chat and email clients.
+  - Model downloads (huggingface.co, hf.co) from data science and ML endpoints. Scope to non-ML groups first.
+  - Developer coding assistants (api.githubcopilot.com, server.codeium.com, api2.cursor.sh) on sanctioned IDEs.
 level: informational

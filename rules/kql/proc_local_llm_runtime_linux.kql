@@ -1,0 +1,2 @@
+// Generated from rules/sigma/proc_local_llm_runtime_linux.yml. Do not edit; edit the Sigma source.
+(Image endswith "/ollama" or Image endswith "/llama-server" or Image endswith "/llama-cli" or Image endswith "/koboldcpp" or Image endswith "/lms" or Image endswith "/LM Studio" or Image endswith "/Jan") or (CommandLine contains "ollama serve" or CommandLine contains "ollama run " or CommandLine contains "ollama pull " or CommandLine contains "llama-server " or CommandLine contains "lms server start")
