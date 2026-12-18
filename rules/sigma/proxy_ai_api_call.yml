@@ -5,32 +5,41 @@ description: |
   Detects requests to AI provider API endpoints through the web proxy. Web-UI
   use goes to the chat hosts; API use usually means a script, an internal tool,
   an agent or a third-party app holding an API key. Each distinct source is an
-  integration that should be in your AI inventory.
+  integration that should be in your AI inventory. Domains are generated from
+  domains/ai-services.csv.
 references:
   - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
 author: Dan Sorensen (Nexus Security Advisors)
-date: 2026-11-13
+date: 2026-12-17
 tags:
   - attack.exfiltration
   - attack.t1567
 logsource:
   category: proxy
 detection:
-  selection:
-    cs-host:
-      - 'api.openai.com'
-      - 'api.anthropic.com'
-      - 'generativelanguage.googleapis.com'
-      - 'api.deepseek.com'
-      - 'api.mistral.ai'
-      - 'api.x.ai'
-      - 'api.groq.com'
-      - 'api.together.xyz'
-      - 'openrouter.ai'
-      - 'api.fireworks.ai'
-      - 'api.cohere.com'
-      - 'api.perplexity.ai'
-  condition: selection
+  # BEGIN GENERATED: domains
+  # Generated from domains/ai-services.csv. Edit the CSV, then run scripts/build_domain_rules.py.
+  selection_host:
+    - cs-host:
+        - 'api.openai.com'
+        - 'api.anthropic.com'
+        - 'generativelanguage.googleapis.com'
+        - 'openai.azure.com'
+        - 'api.deepseek.com'
+        - 'api.perplexity.ai'
+        - 'api.mistral.ai'
+        - 'api.x.ai'
+        - 'api.groq.com'
+        - 'api.together.xyz'
+        - 'openrouter.ai'
+        - 'api.fireworks.ai'
+        - 'api.cohere.com'
+    - cs-host|endswith:
+        - '.openai.azure.com'
+        - '.openrouter.ai'
+  # END GENERATED: domains
+  condition: selection_host
 falsepositives:
   - Approved internal applications. Allow-list by source host or service account.
+  - Azure OpenAI (openai.azure.com) may be sanctioned. Allow-list by tenant.
 level: low

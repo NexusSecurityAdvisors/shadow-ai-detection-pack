@@ -1,1 +1,2 @@
-"cs-host" IN ("api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "api.deepseek.com", "api.mistral.ai", "api.x.ai", "api.groq.com", "api.together.xyz", "openrouter.ai", "api.fireworks.ai", "api.cohere.com", "api.perplexity.ai")
+# Generated from rules/sigma/proxy_ai_api_call.yml. Do not edit; edit the Sigma source.
+"cs-host" IN ("api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "openai.azure.com", "api.deepseek.com", "api.perplexity.ai", "api.mistral.ai", "api.x.ai", "api.groq.com", "api.together.xyz", "openrouter.ai", "api.fireworks.ai", "api.cohere.com") OR "cs-host" IN ("*.openai.azure.com", "*.openrouter.ai")

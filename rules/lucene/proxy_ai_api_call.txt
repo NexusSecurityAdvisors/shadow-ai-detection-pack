@@ -1,0 +1,2 @@
+# Generated from rules/sigma/proxy_ai_api_call.yml. Do not edit; edit the Sigma source.
+(cs-host:(api.openai.com OR api.anthropic.com OR generativelanguage.googleapis.com OR openai.azure.com OR api.deepseek.com OR api.perplexity.ai OR api.mistral.ai OR api.x.ai OR api.groq.com OR api.together.xyz OR openrouter.ai OR api.fireworks.ai OR api.cohere.com)) OR (cs-host:(*.openai.azure.com OR *.openrouter.ai))

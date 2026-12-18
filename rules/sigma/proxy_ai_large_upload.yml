@@ -5,33 +5,62 @@ description: |
   Detects HTTP POST or PUT requests with large bodies sent to generative AI
   chat services or APIs. Large uploads usually mean a document, spreadsheet,
   code archive or long paste. This is the highest-value shadow AI signal for
-  data exposure. Tune the byte threshold to your proxy's field semantics.
+  data exposure. Tune the byte threshold to your proxy's field semantics: this rule
+  assumes cs-bytes is request (upload) bytes. Verify that before tuning. Domains are
+  generated from domains/ai-services.csv.
 references:
   - https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
 author: Dan Sorensen (Nexus Security Advisors)
-date: 2026-11-13
+date: 2026-12-17
 tags:
   - attack.exfiltration
   - attack.t1567
 logsource:
   category: proxy
 detection:
+  # BEGIN GENERATED: domains
+  # Generated from domains/ai-services.csv. Edit the CSV, then run scripts/build_domain_rules.py.
   selection_host:
-    cs-host|endswith:
-      - 'chatgpt.com'
-      - 'claude.ai'
-      - 'gemini.google.com'
-      - 'notebooklm.google.com'
-      - 'copilot.microsoft.com'
-      - 'chat.deepseek.com'
-      - 'perplexity.ai'
-      - 'chat.mistral.ai'
-      - 'poe.com'
-      - 'grok.com'
-      - 'api.openai.com'
-      - 'api.anthropic.com'
-      - 'generativelanguage.googleapis.com'
-      - 'api.deepseek.com'
+    - cs-host:
+        - 'chatgpt.com'
+        - 'chat.openai.com'
+        - 'api.openai.com'
+        - 'claude.ai'
+        - 'api.anthropic.com'
+        - 'gemini.google.com'
+        - 'aistudio.google.com'
+        - 'notebooklm.google.com'
+        - 'generativelanguage.googleapis.com'
+        - 'copilot.microsoft.com'
+        - 'openai.azure.com'
+        - 'chat.deepseek.com'
+        - 'api.deepseek.com'
+        - 'perplexity.ai'
+        - 'api.perplexity.ai'
+        - 'chat.mistral.ai'
+        - 'api.mistral.ai'
+        - 'poe.com'
+        - 'grok.com'
+        - 'api.x.ai'
+        - 'meta.ai'
+        - 'character.ai'
+        - 'chat.qwen.ai'
+        - 'api.groq.com'
+        - 'api.together.xyz'
+        - 'openrouter.ai'
+        - 'api.fireworks.ai'
+        - 'api.cohere.com'
+    - cs-host|endswith:
+        - '.chatgpt.com'
+        - '.claude.ai'
+        - '.openai.azure.com'
+        - '.perplexity.ai'
+        - '.poe.com'
+        - '.grok.com'
+        - '.meta.ai'
+        - '.character.ai'
+        - '.openrouter.ai'
+  # END GENERATED: domains
   selection_method:
     cs-method:
       - 'POST'

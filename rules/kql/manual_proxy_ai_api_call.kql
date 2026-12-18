@@ -1,9 +1,9 @@
 // Direct calls to AI provider APIs through the proxy (Microsoft Sentinel, CommonSecurityLog)
 // Each distinct source is an integration (script, app, agent) that belongs in the AI inventory.
 let ai_api_hosts = dynamic([
-  "api.openai.com","api.anthropic.com","generativelanguage.googleapis.com","api.deepseek.com",
-  "api.mistral.ai","api.x.ai","api.groq.com","api.together.xyz","openrouter.ai",
-  "api.fireworks.ai","api.cohere.com","api.perplexity.ai"
+  "api.openai.com","api.anthropic.com","generativelanguage.googleapis.com","openai.azure.com","api.deepseek.com",
+  "api.perplexity.ai","api.mistral.ai","api.x.ai","api.groq.com","api.together.xyz",
+  "openrouter.ai","api.fireworks.ai","api.cohere.com"
 ]);
 CommonSecurityLog
 | where TimeGenerated > ago(30d)

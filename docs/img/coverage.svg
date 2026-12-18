@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1000" height="420" fill="#ffffff"/>
+<text x="500" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">What the pack covers today (v0.1)</text>
+<rect x="640" y="44" width="14" height="14" fill="#4f46e5"/><text x="660" y="56" font-size="12" fill="#374151">Sigma rule (tested for syntax only)</text>
+<rect x="640" y="64" width="14" height="14" fill="#a5b4fc"/><text x="660" y="76" font-size="12" fill="#374151">Hunt or secrets pattern (manual)</text>
+<text x="330" y="110" text-anchor="end" font-size="13" fill="#111827">DNS lookups (AI chat, API, notetakers)</text>
+<rect x="345" y="96" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="96" width="560" height="20" rx="4" fill="#4f46e5"/>
+<text x="330" y="138" text-anchor="end" font-size="13" fill="#111827">Large uploads to AI services</text>
+<rect x="345" y="124" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="124" width="560" height="20" rx="4" fill="#4f46e5"/>
+<text x="330" y="166" text-anchor="end" font-size="13" fill="#111827">Direct AI API calls (proxy)</text>
+<rect x="345" y="152" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="152" width="560" height="20" rx="4" fill="#4f46e5"/>
+<text x="330" y="194" text-anchor="end" font-size="13" fill="#111827">Local model runtimes started</text>
+<rect x="345" y="180" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="180" width="560" height="20" rx="4" fill="#4f46e5"/>
+<text x="330" y="222" text-anchor="end" font-size="13" fill="#111827">Non-browser process calls AI API</text>
+<rect x="345" y="208" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="208" width="560" height="20" rx="4" fill="#4f46e5"/>
+<text x="330" y="250" text-anchor="end" font-size="13" fill="#111827">Model weight files written</text>
+<rect x="345" y="236" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="236" width="560" height="20" rx="4" fill="#4f46e5"/>
+<text x="330" y="278" text-anchor="end" font-size="13" fill="#111827">OAuth consent to AI apps</text>
+<rect x="345" y="264" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="264" width="380" height="20" rx="4" fill="#a5b4fc"/>
+<text x="330" y="306" text-anchor="end" font-size="13" fill="#111827">AI features enabled in SaaS</text>
+<rect x="345" y="292" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="292" width="380" height="20" rx="4" fill="#a5b4fc"/>
+<text x="330" y="334" text-anchor="end" font-size="13" fill="#111827">AI browser extensions</text>
+<rect x="345" y="320" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="320" width="380" height="20" rx="4" fill="#a5b4fc"/>
+<text x="330" y="362" text-anchor="end" font-size="13" fill="#111827">Paid AI seats in expenses</text>
+<rect x="345" y="348" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="348" width="380" height="20" rx="4" fill="#a5b4fc"/>
+<text x="330" y="390" text-anchor="end" font-size="13" fill="#111827">AI provider API keys in code</text>
+<rect x="345" y="376" width="560" height="20" rx="4" fill="#f3f4f6"/>
+<rect x="345" y="376" width="380" height="20" rx="4" fill="#a5b4fc"/>
+<text x="500" y="410" text-anchor="middle" font-size="12" fill="#6b7280">Bar length is qualitative (rule vs. hunt maturity), not a coverage percentage. Measure your own coverage with the metrics in the rubric.</text>
+</svg>
