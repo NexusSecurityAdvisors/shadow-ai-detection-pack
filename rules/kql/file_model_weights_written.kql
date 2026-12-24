@@ -1,2 +1,2 @@
-DeviceFileEvents
-| where FolderPath endswith ".gguf" or FolderPath endswith ".ggml"
+// Generated from rules/sigma/file_model_weights_written.yml. Do not edit; edit the Sigma source.
+TargetFilename endswith ".gguf" or TargetFilename endswith ".ggml" or TargetFilename endswith ".safetensors" or TargetFilename endswith ".onnx"

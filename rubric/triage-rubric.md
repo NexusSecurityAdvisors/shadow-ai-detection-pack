@@ -35,7 +35,9 @@ Score each finding on three questions. Multiply. Act on the highest scores first
 | 12–18 | High | Restrict now: revoke the OAuth grant, block the extension, rotate exposed keys. Then find the business need. | 48 hours |
 | 27 | Critical | Treat as a potential incident. Scope what data left, preserve logs, follow the IR plan. | Same day |
 
-Any finding that scores 3 on data sensitivity **and** shows evidence data was actually sent (large upload, secret detected) moves up one tier.
+Any finding that scores 3 on data sensitivity **and** shows evidence data was actually sent (large upload, secret detected) is at least **Medium**, and moves up one tier if it is already Medium or higher.
+
+Worked example: sensitivity 3, access 1, autonomy 1 scores 3 (Low) on paper. Pasted regulated data into a chat tool with no integrations is still a leak. With a large upload as evidence, the floor makes it Medium.
 
 ## Rules of thumb
 
@@ -49,3 +51,9 @@ Any finding that scores 3 on data sensitivity **and** shows evidence data was ac
 2. **Findings by tier:** count of High and Critical, and the trend.
 3. **Time to resolve High findings.**
 4. **Sanctioned adoption:** share of AI use going to approved tools.
+
+Set a baseline and a target for each metric in the first 30 days. Report the trend, not one number.
+
+## Board framing
+
+Report exposure reduced, not alert counts: High and Critical findings open and their days to close, against the cost of the sanctioned plan that replaced the shadow use. Plug in your own figures.

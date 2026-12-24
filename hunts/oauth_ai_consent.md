@@ -29,7 +29,7 @@ Admin console > **Security > API controls > Manage third-party app access** list
 
 ```spl
 index=gworkspace sourcetype="gws:reports:token" event.name=authorize
-| search app_name IN ("*GPT*","*OpenAI*","*Claude*","*Gemini*","*Otter*","*Fireflies*","*Fathom*","*Read AI*","*tl;dv*","*Perplexity*")
+| search (app_name="*GPT*" OR app_name="*OpenAI*" OR app_name="*Claude*" OR app_name="*Gemini*" OR app_name="*Otter*" OR app_name="*Fireflies*" OR app_name="*Fathom*" OR app_name="*Read AI*" OR app_name="*tl;dv*" OR app_name="*Perplexity*")
 | stats count dc(actor.email) as users values(scope) as scopes by app_name
 | sort - users
 ```
@@ -38,5 +38,6 @@ Index and field names depend on your Google Workspace add-on; adjust to match.
 
 ## Response
 
-- Revoke grants to unsanctioned apps holding mail or file scopes.
+- Revoke grants to unsanctioned apps holding mail or file scopes. Revoking a grant does not end tokens already issued: also revoke the user's refresh tokens and active sessions, or the app keeps access until expiry.
+- Validate the SPL on a test index before use. Field names depend on your Workspace add-on.
 - Turn on admin consent workflow (Entra) or restrict third-party access to trusted apps (Workspace) so the next grant comes to you first.

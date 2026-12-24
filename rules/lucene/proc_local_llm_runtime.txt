@@ -1,0 +1,2 @@
+# Generated from rules/sigma/proc_local_llm_runtime.yml. Do not edit; edit the Sigma source.
+(Image:(*\\ollama.exe OR *\\ollama\ app.exe OR *\\LM\ Studio.exe OR *\\lms.exe OR *\\llama\-server.exe OR *\\llama\-cli.exe OR *\\koboldcpp.exe OR *\\Jan.exe)) OR (CommandLine:(*ollama\ serve* OR *ollama\ run\ * OR *ollama\ pull\ * OR *llama\-server\ * OR *lms\ server\ start*))

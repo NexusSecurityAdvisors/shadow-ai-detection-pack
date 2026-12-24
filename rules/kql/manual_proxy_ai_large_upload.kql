@@ -2,9 +2,12 @@
 // Hand-written: pySigma's Defender XDR pipeline has no table for the proxy category.
 // Field names follow CEF. Adjust for your proxy's connector (Zscaler, Netskope, Palo Alto, Squid).
 let ai_hosts = dynamic([
-  "chatgpt.com","claude.ai","gemini.google.com","notebooklm.google.com","copilot.microsoft.com",
-  "chat.deepseek.com","perplexity.ai","chat.mistral.ai","poe.com","grok.com",
-  "api.openai.com","api.anthropic.com","generativelanguage.googleapis.com","api.deepseek.com"
+  "chatgpt.com","chat.openai.com","api.openai.com","claude.ai","api.anthropic.com",
+  "gemini.google.com","aistudio.google.com","notebooklm.google.com","generativelanguage.googleapis.com","copilot.microsoft.com",
+  "openai.azure.com","chat.deepseek.com","api.deepseek.com","perplexity.ai","api.perplexity.ai",
+  "chat.mistral.ai","api.mistral.ai","poe.com","grok.com","api.x.ai",
+  "meta.ai","character.ai","chat.qwen.ai","api.groq.com","api.together.xyz",
+  "openrouter.ai","api.fireworks.ai","api.cohere.com"
 ]);
 let min_bytes = 1000000;   // tune: 1 MB catches documents; lower it to catch long pastes
 CommonSecurityLog

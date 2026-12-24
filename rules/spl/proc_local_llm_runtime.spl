@@ -1,1 +1,2 @@
+# Generated from rules/sigma/proc_local_llm_runtime.yml. Do not edit; edit the Sigma source.
 Image IN ("*\\ollama.exe", "*\\ollama app.exe", "*\\LM Studio.exe", "*\\lms.exe", "*\\llama-server.exe", "*\\llama-cli.exe", "*\\koboldcpp.exe", "*\\Jan.exe") OR CommandLine IN ("*ollama serve*", "*ollama run *", "*ollama pull *", "*llama-server *", "*lms server start*")

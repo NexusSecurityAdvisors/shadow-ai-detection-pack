@@ -1,0 +1,41 @@
+title: Local LLM Runtime Started on Linux or macOS
+id: 4f6c1a2e-8b3d-4c5e-9a71-2d0e6b9f1a07
+status: experimental
+description: |
+  Detects common local model runtimes starting on Linux and macOS endpoints.
+  Same intent as the Windows rule: local models are unmanaged software that
+  downloads large binaries and opens local listening ports (Ollama 11434,
+  LM Studio 1234, llama.cpp server 8080). Requires process creation telemetry
+  (auditd execve, Sysmon for Linux, or macOS EDR process events).
+references:
+  - https://genai.owasp.org/llm-top-10/
+author: Dan Sorensen (Nexus Security Advisors)
+date: 2026-12-17
+tags:
+  - attack.execution
+  - detection.threat-hunting
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    Image|endswith:
+      - '/ollama'
+      - '/llama-server'
+      - '/llama-cli'
+      - '/koboldcpp'
+      - '/lms'
+      - '/LM Studio'
+      - '/Jan'
+  selection_cli:
+    CommandLine|contains:
+      - 'ollama serve'
+      - 'ollama run '
+      - 'ollama pull '
+      - 'llama-server '
+      - 'lms server start'
+  condition: 1 of selection_*
+falsepositives:
+  - Approved developer and data science workstations and servers.
+  - Container images that bundle a runtime. Scope by host group.
+level: low

@@ -1,0 +1,2 @@
+# Generated from rules/sigma/file_model_weights_written.yml. Do not edit; edit the Sigma source.
+TargetFilename:(*.gguf OR *.ggml OR *.safetensors OR *.onnx)

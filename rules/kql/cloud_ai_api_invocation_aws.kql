@@ -1,0 +1,2 @@
+// Generated from rules/sigma/cloud_ai_api_invocation_aws.yml. Do not edit; edit the Sigma source.
+eventSource =~ "bedrock-runtime.amazonaws.com" and (eventName in~ ("InvokeModel", "InvokeModelWithResponseStream", "Converse", "ConverseStream"))

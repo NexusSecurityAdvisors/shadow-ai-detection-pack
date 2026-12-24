@@ -1,0 +1,6 @@
+# Tested with Python 3.13 in a virtualenv. Add hashes (pip-compile --generate-hashes) before CI use.
+pysigma>=0.11
+pysigma-backend-splunk
+pysigma-backend-kusto
+pysigma-backend-elasticsearch
+pyparsing<3.1
